@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+<title>PetCorner - Play & Earn Treats</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== SCREEN TRANSITION OVERLAY ===== -->
+<div class="screen-transition" id="screen-transition"></div>
+
+<!-- ===== 1. HOMEPAGE ===== -->
+<div class="screen active" id="homepage">
+  <div class="homepage-bg">
+    <div class="floating-paw" style="top:10%;left:5%;animation-delay:0s">🐾</div>
+    <div class="floating-paw" style="top:30%;right:8%;animation-delay:1s">🐾</div>
+    <div class="floating-paw" style="bottom:20%;left:12%;animation-delay:2s">🐾</div>
+    <div class="floating-paw" style="top:60%;right:15%;animation-delay:0.5s">🐾</div>
+  </div>
+  <div class="homepage-content">
+    <div class="brand-logo">
+      <span class="logo-icon">🐾</span> PetCorner
+    </div>
+    <div class="brand-tagline">UAE's Favorite Pet Store</div>
+
+    <div class="pet-mascot-container">
+      <div class="pet-mascot" id="home-mascot">🐕</div>
+      <div class="mascot-shadow"></div>
+    </div>
+
+    <div class="play-widget">
+      <div class="widget-sparkle"></div>
+      <h2>Play & Earn Treats!</h2>
+      <p>Help your pet run, collect bones, and earn real rewards!</p>
+      <button class="btn-play" id="btn-main-play">
+        <span class="btn-play-icon">🎮</span>
+        <span>Play Now</span>
+        <span class="btn-shine"></span>
+      </button>
+      <div class="daily-bonus-badge" id="daily-bonus-badge">
+        <span class="pulse-dot"></span>
+        🔥 Daily Bonus: x2 Treats Today!
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="num" id="home-total-treats">0</div>
+        <div class="label">Your Treats</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" id="home-high-score">0</div>
+        <div class="label">Best Score</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" id="home-games-played">0</div>
+        <div class="label">Games Played</div>
+      </div>
+    </div>
+
+    <div class="home-nav-row">
+      <button class="home-nav-btn" id="btn-wallet"><span>👛</span> Wallet</button>
+      <button class="home-nav-btn" id="btn-leaderboard"><span>🏆</span> Ranks</button>
+      <button class="home-nav-btn" id="btn-missions"><span>🎯</span> Missions</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. CHARACTER SELECT ===== -->
+<div class="screen" id="char-select">
+  <div class="screen-header">
+    <button class="back-btn" data-to="homepage">←</button>
+    <h2>Choose Your Pet</h2>
+    <div></div>
+  </div>
+  <div class="char-select-body">
+    <div class="char-grid">
+      <div class="char-card selected" data-char="dog">
+        <div class="char-card-glow"></div>
+        <div class="emoji">🐕</div>
+        <div class="name">Buddy</div>
+        <div class="trait">❤️❤️❤️ | ⚡ Fast</div>
+        <div class="char-desc">Speedy pup who loves to run!</div>
+      </div>
+      <div class="char-card" data-char="cat">
+        <div class="char-card-glow"></div>
+        <div class="emoji">🐈</div>
+        <div class="name">Whiskers</div>
+        <div class="trait">❤️❤️❤️❤️ | 🐱 Agile</div>
+        <div class="char-desc">Extra life! Nimble and quick.</div>
+      </div>
+      <div class="char-card" data-char="rabbit">
+        <div class="char-card-glow"></div>
+        <div class="emoji">🐇</div>
+        <div class="name">Hoppy</div>
+        <div class="trait">❤️❤️❤️ | 🦘 Jumper</div>
+        <div class="char-desc">Higher jumps, longer air time!</div>
+      </div>
+      <div class="char-card" data-char="parrot">
+        <div class="char-card-glow"></div>
+        <div class="emoji">🦜</div>
+        <div class="name">Rio</div>
+        <div class="trait">❤️❤️❤️ | 🍀 Lucky</div>
+        <div class="char-desc">More mystery boxes appear!</div>
+      </div>
+    </div>
+    <button class="btn-start-game" id="btn-start-game">
+      Let's Go! 🚀
+    </button>
+  </div>
+</div>
+
+<!-- ===== 3. TUTORIAL ===== -->
+<div class="screen" id="tutorial-screen">
+  <div class="tutorial-overlay">
+    <div class="tutorial-card" id="tutorial-card">
+      <div class="tutorial-step" data-step="0">
+        <div class="tutorial-emoji">🏃</div>
+        <h3>Swipe or Use Arrows</h3>
+        <p>Move left and right to switch lanes and dodge obstacles!</p>
+      </div>
+      <div class="tutorial-step" data-step="1" style="display:none">
+        <div class="tutorial-emoji">⬆️</div>
+        <h3>Jump!</h3>
+        <p>Swipe up or press Space/Up to jump over obstacles and grab airborne treats!</p>
+      </div>
+      <div class="tutorial-step" data-step="2" style="display:none">
+        <div class="tutorial-emoji">🦴</div>
+        <h3>Collect Treats</h3>
+        <p>Grab bones for points. Build combos for multiplied rewards!</p>
+      </div>
+      <div class="tutorial-step" data-step="3" style="display:none">
+        <div class="tutorial-emoji">🎁</div>
+        <h3>Mystery Boxes & Power-ups</h3>
+        <p>Grab boxes for bonus treats. Collect shields 🛡️, magnets 🧲, and more!</p>
+      </div>
+      <div class="tutorial-step" data-step="4" style="display:none">
+        <div class="tutorial-emoji">❤️</div>
+        <h3>Watch Your Lives!</h3>
+        <p>You start with 3 lives. Hit an obstacle and lose one. Game over at zero!</p>
+      </div>
+      <div class="tutorial-dots">
+        <span class="dot active" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+        <span class="dot" data-dot="3"></span>
+        <span class="dot" data-dot="4"></span>
+      </div>
+      <div class="tutorial-buttons">
+        <button class="btn-tutorial-skip" id="btn-tutorial-skip">Skip</button>
+        <button class="btn-tutorial-next" id="btn-tutorial-next">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4. GAME SCREEN ===== -->
+<div class="screen" id="game-screen">
+  <!-- HUD -->
+  <div class="game-hud">
+    <div class="hud-left">
+      <div class="hud-item treat-counter">🦴 <span id="hud-treats">0</span></div>
+      <div class="hud-item combo-display" id="combo-display">⚡ x<span id="hud-combo">1</span></div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-lives" id="hud-lives">
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+        <span class="heart">❤️</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-item distance-display">📏 <span id="hud-distance">0</span>m</div>
+      <button class="hud-pause-btn" id="btn-pause">⏸</button>
+    </div>
+  </div>
+
+  <!-- Active Power-up Indicator -->
+  <div class="active-powerups" id="active-powerups"></div>
+
+  <!-- Canvas -->
+  <div class="game-canvas-container" id="game-canvas-container">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div class="game-controls" id="game-controls">
+    <button class="ctrl-btn ctrl-left" data-dir="left">◀</button>
+    <button class="ctrl-btn ctrl-jump" data-dir="jump">▲</button>
+    <button class="ctrl-btn ctrl-right" data-dir="right">▶</button>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="pause-overlay" id="pause-overlay">
+    <div class="pause-card">
+      <h2>⏸ Paused</h2>
+      <div class="pause-stats">
+        <div>🦴 <span id="pause-treats">0</span> treats</div>
+        <div>📏 <span id="pause-distance">0</span>m</div>
+      </div>
+      <button class="pause-btn resume" id="btn-resume">▶ Resume</button>
+      <button class="pause-btn quit" id="btn-quit-game">🚪 Quit</button>
+    </div>
+  </div>
+
+  <!-- Hit Flash -->
+  <div class="hit-flash" id="hit-flash"></div>
+</div>
+
+<!-- ===== 5. GAME OVER SCREEN ===== -->
+<div class="screen" id="end-screen">
+  <div class="confetti-container" id="confetti-container"></div>
+  <div class="end-card">
+    <div class="end-header">
+      <div class="trophy" id="end-trophy">🏆</div>
+      <h2 id="end-title">Great Job!</h2>
+      <p class="end-subtitle" id="end-subtitle"></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="val" id="end-treats">0</div>
+        <div class="lbl">Treats Earned</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="end-distance">0</div>
+        <div class="lbl">Distance</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="end-combo">0</div>
+        <div class="lbl">Best Combo</div>
+      </div>
+      <div class="stat-box highlight">
+        <div class="val" id="end-total">0</div>
+        <div class="lbl">Total Treats</div>
+      </div>
+    </div>
+
+    <!-- New High Score -->
+    <div class="new-record" id="new-record" style="display:none">
+      🎉 NEW HIGH SCORE! 🎉
+    </div>
+
+    <!-- Reward Unlock -->
+    <div class="reward-unlocked" id="reward-unlock-box" style="display:none">
+      <div class="reward-unlocked-inner">
+        <div class="icon" id="reward-icon">🎁</div>
+        <div>
+          <div class="text" id="reward-text">Reward Unlocked!</div>
+          <div class="desc" id="reward-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Progress -->
+    <div class="mission-progress-end" id="mission-progress-end"></div>
+
+    <div class="end-buttons">
+      <button class="btn-end btn-redeem" id="btn-end-redeem">🛒 Redeem Treats</button>
+      <button class="btn-end btn-replay" id="btn-end-replay">🔁 Play Again</button>
+      <button class="btn-end btn-home" id="btn-end-home">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 6. WALLET ===== -->
+<div class="screen" id="wallet-screen">
+  <div class="wallet-header">
+    <button class="back-btn light" data-to="homepage">←</button>
+    <div class="wallet-title">My Wallet</div>
+    <div></div>
+    <div class="wallet-balance">
+      <div class="wallet-amount" id="wallet-amount">0</div>
+      <div class="wallet-label">Total Treats 🦴</div>
+    </div>
+  </div>
+  <div class="wallet-body">
+    <div class="section-title">Reward Tiers</div>
+    <div class="reward-tiers" id="reward-tiers"></div>
+
+    <div class="section-title">Recent Activity</div>
+    <div class="tx-list" id="tx-list"></div>
+
+    <div class="checkout-banner">
+      <div class="checkout-banner-icon">🛍️</div>
+      <h3>Ready to Shop?</h3>
+      <p>Apply your treats at checkout for instant discounts!</p>
+      <button class="btn-shop" id="btn-shop">Shop Now →</button>
+    </div>
+    <div style="height:5rem"></div>
+  </div>
+  <nav class="nav-bar" id="nav-bar-wallet">
+    <button class="nav-item" data-to="homepage"><span class="nav-icon">🏠</span>Home</button>
+    <button class="nav-item" data-to="char-select"><span class="nav-icon">🎮</span>Play</button>
+    <button class="nav-item active" data-to="wallet-screen"><span class="nav-icon">👛</span>Wallet</button>
+    <button class="nav-item" data-to="leaderboard-screen"><span class="nav-icon">🏆</span>Ranks</button>
+  </nav>
+</div>
+
+<!-- ===== 7. LEADERBOARD ===== -->
+<div class="screen" id="leaderboard-screen">
+  <div class="leaderboard-header">
+    <button class="back-btn light" data-to="homepage">←</button>
+    <h2>🏆 Leaderboard</h2>
+    <div></div>
+  </div>
+  <div class="leaderboard-tabs">
+    <button class="lb-tab active" data-lb="score">Best Score</button>
+    <button class="lb-tab" data-lb="distance">Distance</button>
+    <button class="lb-tab" data-lb="treats">Total Treats</button>
+  </div>
+  <div class="leaderboard-body">
+    <div class="leaderboard-list" id="leaderboard-list"></div>
+  </div>
+  <nav class="nav-bar" id="nav-bar-lb">
+    <button class="nav-item" data-to="homepage"><span class="nav-icon">🏠</span>Home</button>
+    <button class="nav-item" data-to="char-select"><span class="nav-icon">🎮</span>Play</button>
+    <button class="nav-item" data-to="wallet-screen"><span class="nav-icon">👛</span>Wallet</button>
+    <button class="nav-item active" data-to="leaderboard-screen"><span class="nav-icon">🏆</span>Ranks</button>
+  </nav>
+</div>
+
+<!-- ===== 8. MISSIONS ===== -->
+<div class="screen" id="missions-screen">
+  <div class="screen-header">
+    <button class="back-btn" data-to="homepage">←</button>
+    <h2>🎯 Daily Missions</h2>
+    <div></div>
+  </div>
+  <div class="missions-body">
+    <div class="missions-timer">
+      Resets in: <span id="missions-timer">--:--:--</span>
+    </div>
+    <div class="missions-list" id="missions-list"></div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
